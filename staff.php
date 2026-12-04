@@ -170,8 +170,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $errors[] = 'Enter a valid email address for ' . strtolower($label) . '.';
                 continue;
             }
-            if ($type === 'password' && strlen($rawValue) < 10) {
-                $errors[] = 'Passwords must contain at least 10 characters.';
+            if ($type === 'password' && strlen($rawValue) < 7) {
+                $errors[] = 'Passwords must contain at least 7 characters.';
                 continue;
             }
             if ($type === 'ssn') {

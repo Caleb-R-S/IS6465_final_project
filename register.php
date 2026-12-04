@@ -61,8 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ) {
         $errors[] = 'Enter a nine-digit Social Security number using digits only or the standard hyphenated format.';
     }
-    if (strlen($password) < 10) {
-        $errors[] = 'Choose a password with at least 10 characters.';
+    if (strlen($password) < 7) {
+        $errors[] = 'Choose a password with at least 7 characters.';
     }
     if (!in_array($bloodType, bloodTypes(), true)) {
         $errors[] = 'Choose a valid blood type.';
@@ -169,8 +169,8 @@ renderHeader('Create donor account');
                         <?php endforeach; ?>
                     </select>
                 </label>
-                <label class="field-wide">Password <span class="field-hint">At least 10 characters</span>
-                    <input name="password" type="password" autocomplete="new-password" minlength="10" required>
+                <label class="field-wide">Password <span class="field-hint">At least 7 characters</span>
+                    <input name="password" type="password" autocomplete="new-password" minlength="7" required>
                 </label>
             </div>
             <button class="button" type="submit">Create account</button>

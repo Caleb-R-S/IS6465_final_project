@@ -10,17 +10,17 @@ if (currentUser() !== null) {
 }
 
 $error = '';
-$email = '';
+$username = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verifyCsrf();
-    $email = trim((string) ($_POST['email'] ?? ''));
+    $username = trim((string) ($_POST['username'] ?? ''));
     $password = (string) ($_POST['password'] ?? '');
 
     $statement = db()->prepare(
-        'SELECT id, password_hash FROM users WHERE email = :email COLLATE NOCASE'
+        'SELECT id, password_hash FROM users WHERE username = :username COLLATE NOCASE'
     );
-    $statement->execute(['email' => $email]);
+    $statement->execute(['username' => $username]);
     $account = $statement->fetch();
 
     if ($account !== false && password_verify($password, $account['password_hash'])) {
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect('index.php');
     }
 
-    $error = 'The email or password was not recognized.';
+    $error = 'The username or password was not recognized.';
 }
 
 renderHeader('Sign in');
@@ -45,7 +45,7 @@ renderHeader('Sign in');
         <?php if ($error !== ''): ?><div class="notice notice-error" role="alert"><?= e($error) ?></div><?php endif; ?>
         <form method="post" action="login.php">
             <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
-            <label>Email address<input name="email" type="email" autocomplete="username" required value="<?= e($email) ?>"></label>
+            <label>Username<input name="username" type="text" autocomplete="username" required value="<?= e($username) ?>"></label>
             <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
             <button class="button button-full" type="submit">Sign in</button>
         </form>

@@ -897,6 +897,54 @@ label small,
     font-size: 0.82rem;
 }
 
+.report-filters {
+    width: min(1160px, calc(100% - 3rem));
+    margin: 0 auto 1.3rem;
+}
+
+.filter-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 0.9rem;
+    align-items: end;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.preset-row,
+.export-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.9rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+}
+
+.preset-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.preset-link {
+    padding: 0.28rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    text-decoration: none;
+    background: var(--paper);
+}
+
+.preset-link:hover {
+    background: var(--mint);
+}
+
 .report-grid {
     width: min(1160px, calc(100% - 3rem));
     margin: 0 auto 1.2rem;
@@ -907,7 +955,11 @@ label small,
 
 .report-panel {
     width: min(1160px, calc(100% - 3rem));
-    margin: 0 auto 5rem;
+    margin: 0 auto 1.3rem;
+}
+
+.report-panel:last-of-type {
+    margin-bottom: 5rem;
 }
 
 .report-grid .panel {
@@ -1137,11 +1189,16 @@ tbody tr:last-child td {
     .appointment-layout,
     .staff-layout,
     .metric-grid,
+    .report-filters,
     .report-grid,
     .report-panel,
     .tabs,
     .demo-callout {
         width: min(100% - 2rem, 560px);
+    }
+
+    .filter-bar {
+        grid-template-columns: 1fr;
     }
 
     .brand {

@@ -192,4 +192,3 @@ final class SimplePdfDocument
         return str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], $normalized);
     }
 }
-

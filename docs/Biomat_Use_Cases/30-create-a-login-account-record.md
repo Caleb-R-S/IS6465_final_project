@@ -24,7 +24,7 @@ The system inserts a login account record and displays a success message.
 
 ## Alternatives and limits
 
-Roles are donor, personnel, or admin. The server requires at least seven password characters, while the browser form requires at least ten. Usernames and emails must be unique. Missing or invalid values and database constraint failures prevent the record from being saved.
+Roles are donor, personnel, or admin. Both the server and browser form require at least seven password characters. Usernames and emails must be unique. Missing or invalid values and database constraint failures prevent the record from being saved.
 
 ## Implementation notes
 

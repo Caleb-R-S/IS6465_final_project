@@ -15,7 +15,7 @@ The actor is signed in as personnel or administrator. Personnel and administrato
 ## Main flow
 
 1. Open Staff workspace and select compensations.
-2. Enter a donation, amount in cents, and payment date/time; provide no additional fields as needed.
+2. Enter a donation, dollar amount (with up to two decimal places, stored in `amount_cents`), and payment date/time; provide no additional fields as needed.
 3. Select Add record.
 
 ## Successful outcome

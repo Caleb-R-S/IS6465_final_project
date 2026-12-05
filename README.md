@@ -7,7 +7,7 @@ A PHP and SQLite course-project prototype based on the Biomat USA assignment bri
 - PHP 7.4 or newer
 - The PHP `pdo_sqlite` extension
 
-The database schema and three example donation centers are initialized automatically the first time the site or setup command connects to the database. Appointment, donation, and compensation timestamps use UTC.
+The database schema, eight donation centers, and initial sample records (including test users) are initialized automatically the first time the site connects to the database. Appointment, donation, and compensation timestamps use UTC.
 
 ## Run locally
 
@@ -21,27 +21,24 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The default SQLite database
 
 To keep the database outside the project directory, set `BIOMAT_DB_PATH` to an absolute database-file path before starting PHP and before running the account setup command.
 
-## Create the first administrator
+## Default accounts
 
-Create the initial admin account from a terminal. The password is read from the environment, not committed to source:
+When initialized on an empty database, `app/Database.php` seeds initial accounts including:
 
-```sh
-BIOMAT_ADMIN_PASSWORD='choose-a-long-password' php bin/create-admin.php admin@example.test
-```
+- **Administrator:** username `bsmith`, password `mysecret`
+- **Donor:** username `pjones`, password `acrobat`
 
-Sign in using that email and password. From **Staff workspace**, an administrator can create personnel and donor login accounts, then manage donor profiles, appointments, donations, medical personnel, and compensation records. Personnel have access to operational records and reports but cannot manage login accounts.
+Sign in using a username and password. From **Staff workspace**, an administrator can create personnel and donor login accounts, then manage donor profiles, appointments, donations, medical personnel, and compensation records. Personnel have access to operational records and reports but cannot manage login accounts.
 
 Donors can register through the site, sign in, update their own profile, schedule or change upcoming appointments, review appointment history, and delete their own account after confirming their password.
 
 ## Data model
 
-The SQLite schema includes login accounts, donors, donation centers, medical personnel, appointments, donations, and compensation records. Foreign keys enforce the relationships in the assignment ERD. Reports summarize weekly donation volume by blood type, donation activity by center and donor, and recorded compensation.
+The SQLite schema includes login accounts (`username` and `email`), donors, donation centers, medical personnel, appointments, donations, and compensation records. Foreign keys enforce the relationships in the assignment ERD. Reports support date-range and donor filtering, blood-type and center summaries, an attending doctor/nurse visit report, CSV dataset exports, and single-donor PDF reports.
 
-## Privacy and demo limitations
+## Privacy and security
 
-This is a classroom prototype—not a production donor, medical, scheduling, or payment system. Use fictional information only. Donor Social Security numbers are stored only as keyed HMAC digests and are never displayed; the local demo generates a 256-bit key in the protected, ignored `data/` directory on first registration. For deployments, provide a private `BIOMAT_SSN_HMAC_KEY` value of at least 32 characters and keep it outside source control. Payment-card or debit-card numbers are not collected or stored. Passwords are hashed, forms use CSRF tokens, database operations use prepared statements, output is HTML-escaped, and donor self-service operations are scoped to the signed-in donor.
-
-The sample center addresses and phone numbers are illustrative. The application does not send appointment reminders, process payments, or determine donor eligibility.
+Donor Social Security numbers are stored only as keyed HMAC digests and are never displayed; a 256-bit key is generated in the protected `data/` directory on first registration if `BIOMAT_SSN_HMAC_KEY` is not set. For deployments, provide a private `BIOMAT_SSN_HMAC_KEY` value of at least 32 characters and keep it outside source control. Payment-card or debit-card numbers are not collected or stored. Passwords are hashed with `password_hash()`, forms use CSRF tokens, database operations use prepared statements, output is HTML-escaped, and donor self-service operations are scoped to the signed-in donor.
 
 ## PHP style
 

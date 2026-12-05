@@ -15,12 +15,13 @@ The actor is signed in with the personnel or admin role.
 ## Main flow
 
 1. Open Reports.
-2. Review the donor count, recent donation count and volume, and current-month compensation cards.
+2. Optionally apply a date range or donor filter.
+3. Review the donor profile count, donation count and volume, and compensation cards.
 
 ## Successful outcome
 
-The system displays aggregate figures calculated from the database.
+The system displays aggregate figures calculated from the database for the selected date range and donor filter (defaulting to all time when no dates are specified).
 
 ## Alternatives and limits
 
-The recent donation query starts six days ago and has no upper bound; the month compensation query starts on the first of the current month and has no upper bound. Future-dated records can therefore be included.
+The total donor profile card reflects all donor records in the database, while the donation and compensation cards respect the active date-range and donor filters.

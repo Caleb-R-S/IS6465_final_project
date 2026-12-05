@@ -24,4 +24,4 @@ The system saves the submitted changes to the login account record.
 
 ## Alternatives and limits
 
-Roles are donor, personnel, or admin. The server requires at least seven password characters, while the browser form requires at least ten. Usernames and emails must be unique. Invalid values or database constraint failures prevent saving. An administrator cannot change their own administrator role or remove the last administrator role. Leave the password blank to keep it.
+Roles are donor, personnel, or admin. Both the server and browser form require at least seven password characters. Usernames and emails must be unique. Invalid values or database constraint failures prevent saving. An administrator cannot change their own administrator role or remove the last administrator role. Leave the password blank to keep it.

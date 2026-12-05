@@ -60,9 +60,7 @@ The six sets above exceed the rubric’s five-set minimum and include administra
 ## Notable limits and gaps
 
 - Donor self-service cancels an appointment by updating its status; staff can delete appointment rows.
-- The code does not provide donation center CRUD, report date filters, previous-week reporting, or individual donor compensation breakdowns by day/month/year. Reports include a donor table and center/blood-type summaries.
-- Staff records are limited to 100 per entity. The donor report is limited to 100 donors.
-- The compensation edit selector excludes the donation already associated with the compensation. Review UC-28 before demonstrating that update flow.
-- Report date queries have no upper bound and can include future-dated records.
-- The scenario mentions identifying staff who attended a donation; the donation record links a doctor and nurse, but has no general staff-attendee field. A donation record shows IDs and the edit form offers names; there is no dedicated donor/date attendance report.
+- The code does not provide donation center CRUD. Reports support date-range and donor filters, quick presets (this week, last week, this month, this year, all time), blood-type and center summaries, an attending doctor/nurse visit report, CSV exports, and single-donor PDF reports.
+- Staff records are limited to 100 per entity in the UI. On-screen donor and visit tables are limited to 100 rows, while CSV and PDF exports include all matching rows.
+- The scenario mentions identifying staff who attended a donation; the donation record links a doctor and nurse (`doctor_id` and `nurse_id`), which are shown in the Visit report, but has no separate general staff-attendee column.
 - This is a source-code review, not proof that all database connections or CRUD workflows pass testing. The rubric also calls for peer-reviewed and blank checklists, updated proposal artifacts, security/authorization, database population, and presentation preparation. The blank checklist is included; the peer-reviewed version requires another group’s actual review.

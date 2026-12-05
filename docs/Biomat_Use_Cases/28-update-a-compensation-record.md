@@ -24,4 +24,4 @@ The system saves the submitted changes to the compensation record.
 
 ## Alternatives and limits
 
-Amount must be nonnegative; the database permits only one compensation per donation. Invalid values or database constraint failures prevent saving. The current donation is excluded from the compensation dropdown; the edit form may offer a different donation or a text input instead, so editing can fail or unintentionally change the linked donation.
+Amount must be a non-negative dollar value with up to two decimal places; the database permits only one compensation per donation. Invalid values or database constraint failures prevent saving. The edit form includes the compensation record's current donation alongside any unpaid donations.

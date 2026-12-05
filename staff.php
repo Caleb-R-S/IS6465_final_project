@@ -438,7 +438,7 @@ renderHeader('Staff workspace');
                             <?= $required ? 'required' : '' ?>
                             <?= $type === 'number' ? 'step="0.1" min="0"' : '' ?>
                             <?= $type === 'integer' ? 'step="1" min="0"' : '' ?>
-                            <?= $type === 'password' ? 'minlength="10" autocomplete="new-password"' : '' ?>
+                            <?= $type === 'password' ? 'minlength="7" autocomplete="new-password"' : '' ?>
                             value="<?= e($formValues[$name] ?? '') ?>"
                         >
                     <?php endif; ?>
@@ -531,7 +531,7 @@ renderHeader('Staff workspace');
                                         <?= $required && !in_array($type, ['ssn', 'password'], true) ? 'required' : '' ?>
                                         <?= $type === 'number' ? 'step="0.1" min="0"' : '' ?>
                                         <?= $type === 'integer' ? 'step="1" min="0"' : '' ?>
-                                        <?= $type === 'password' ? 'minlength="10" autocomplete="new-password"' : '' ?>
+                                        <?= $type === 'password' ? 'minlength="7" autocomplete="new-password"' : '' ?>
                                         value="<?= e(staffFieldValue($record, $field)) ?>"
                                     >
                                 <?php endif; ?>

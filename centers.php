@@ -17,7 +17,7 @@ renderHeader('Donation centers');
 <section class="page-heading">
     <p class="eyebrow">Locations</p>
     <h1>Find a donation center</h1>
-    <p>Explore sample locations and choose a center when you request an appointment.</p>
+    <p>Explore our locations and choose a center when you request an appointment.</p>
 </section>
 <section class="center-grid" aria-label="Donation centers">
     <?php foreach ($centers as $center): ?>

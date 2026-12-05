@@ -144,8 +144,8 @@ renderHeader('Create donor account');
     <div class="form-intro">
         <p class="eyebrow">Donor registration</p>
         <h1>Create your donor account</h1>
-        <p>Use this demo to manage sample profile details and appointments. Donors must be 18 or older.</p>
-        <p class="privacy-note"><strong>Privacy:</strong> The Social Security number is stored only as a keyed digest and is never displayed. Use fictional information only.</p>
+        <p>Create a donor profile to manage your personal details and appointments. Donors must be 18 or older.</p>
+        <p class="privacy-note"><strong>Privacy:</strong> Your Social Security number is stored only as a keyed digest and is never displayed.</p>
     </div>
     <div class="form-card">
         <?php if ($errors !== []): ?>

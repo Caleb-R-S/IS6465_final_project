@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $database->commit();
             $_SESSION = [];
             session_regenerate_id(true);
-            flash('success', 'Your demo account and associated records have been deleted.');
+            flash('success', 'Your account and associated records have been deleted.');
             redirect('index.php');
         }
     } elseif ($action === 'update') {
@@ -160,7 +160,7 @@ renderHeader('My account');
 <section class="page-heading">
     <p class="eyebrow">Donor profile</p>
     <h1>My account</h1>
-    <p>Your profile is only available to you and authorized staff in this demo.</p>
+    <p>Your profile is only available to you and authorized staff.</p>
 </section>
 <section class="account-grid">
     <div class="form-card">
@@ -199,8 +199,8 @@ renderHeader('My account');
     <aside class="danger-card">
         <p class="eyebrow">Account controls</p>
         <h2>Delete your account</h2>
-        <p>This permanently removes your demo account and its associated appointment and donation records.</p>
-        <form method="post" action="account.php" onsubmit="return confirm('Delete your account and its associated demo records?');">
+        <p>This permanently removes your account and its associated appointment and donation records.</p>
+        <form method="post" action="account.php" onsubmit="return confirm('Delete your account and its associated records?');">
             <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
             <input type="hidden" name="action" value="delete">
             <label>Confirm with your password<input name="password" type="password" autocomplete="current-password" required></label>

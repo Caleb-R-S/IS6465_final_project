@@ -43,7 +43,7 @@ renderHeader('Donor services');
             <p class="eyebrow">Donor tools</p>
             <h2>Support at every step</h2>
         </div>
-        <a class="text-link" href="centers.php">Browse <?= $centerCount ?> demo centers <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="centers.php">Browse <?= $centerCount ?> donation centers <span aria-hidden="true">→</span></a>
     </div>
     <div class="feature-grid">
         <article class="feature-card">
@@ -66,8 +66,4 @@ renderHeader('Donor services');
         </article>
     </div>
 </section>
-<aside class="demo-callout">
-    <strong>Course project demo</strong>
-    <span>Center details and activity in this site are sample data—not a real appointment or payment service.</span>
-</aside>
 <?php renderFooter(); ?>

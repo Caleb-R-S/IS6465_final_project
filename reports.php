@@ -547,7 +547,7 @@ renderHeader('Reports');
 </section>
 
 <section class="metric-grid" aria-label="Key metrics">
-    <article class="metric-card"><span>Donor profiles</span><strong><?= $donorCount ?></strong><small>All demo donor records</small></article>
+    <article class="metric-card"><span>Donor profiles</span><strong><?= $donorCount ?></strong><small>All donor records</small></article>
     <article class="metric-card"><span>Donations (<?= e($rangeLabel) ?>)</span><strong><?= (int) $summaryMetrics['donation_count'] ?></strong><small><?= number_format((float) $summaryMetrics['volume_ml']) ?> mL recorded</small></article>
     <article class="metric-card"><span>Compensation (<?= e($rangeLabel) ?>)</span><strong>$<?= number_format((int) $summaryMetrics['compensation_cents'] / 100, 2) ?></strong><small>Recorded disbursements</small></article>
 </section>

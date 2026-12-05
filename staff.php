@@ -78,6 +78,7 @@ $definitions = [
         'title' => 'Login accounts',
         'table' => 'users',
         'fields' => [
+            ['username', 'Username', 'text', true],
             ['email', 'Email', 'email', true],
             ['role', 'Role', 'roles', true],
             ['password', 'Password (leave blank to keep current)', 'password', true],
@@ -316,8 +317,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 function staffOptions(string $type): array
 {
     $queries = [
-        'donor_users' => 'SELECT id, email AS label FROM users WHERE role = "donor" ORDER BY email',
-        'staff_users' => 'SELECT id, email AS label FROM users WHERE role = "personnel" ORDER BY email',
+        'donor_users' => 'SELECT id, username || " · " || email AS label FROM users WHERE role = "donor" ORDER BY username',
+        'staff_users' => 'SELECT id, username || " · " || email AS label FROM users WHERE role = "personnel" ORDER BY username',
         'donors' => 'SELECT id, first_name || " " || last_name || " · " || email AS label
             FROM donors ORDER BY last_name, first_name',
         'centers' => 'SELECT id, name || " · " || city AS label
@@ -467,7 +468,7 @@ renderHeader('Staff workspace');
             } elseif ($entity === 'compensations') {
                 $summary = 'Compensation #' . $record['id'] . ' · ' . number_format((int) $record['amount_cents'] / 100, 2);
             } else {
-                $summary = $record['email'] . ' · ' . ucfirst($record['role']);
+                $summary = $record['username'] . ' (' . $record['email'] . ') · ' . ucfirst($record['role']);
             }
             ?>
             <details class="record-card">

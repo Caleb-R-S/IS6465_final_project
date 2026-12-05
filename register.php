@@ -15,6 +15,7 @@ $values = [
     'first_name' => '',
     'last_name' => '',
     'date_of_birth' => '',
+    'username' => '',
     'email' => '',
     'phone' => '',
     'address_line' => '',
@@ -39,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $selectedBloodType = $bloodType;
 
     foreach (
-        ['first_name', 'last_name', 'date_of_birth', 'email', 'phone', 'address_line', 'city', 'state', 'postal_code']
+        ['first_name', 'last_name', 'date_of_birth', 'username', 'email', 'phone', 'address_line', 'city', 'state', 'postal_code']
         as $field
     ) {
         if ($values[$field] === '') {
@@ -48,6 +49,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    if (preg_match('/^[A-Za-z0-9_.-]{3,32}$/', $values['username']) !== 1) {
+        $errors[] = 'Choose a username (3–32 characters using letters, numbers, dots, hyphens, or underscores).';
+    }
     if (!filter_var($values['email'], FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Enter a valid email address.';
     }
@@ -84,10 +88,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $database = db();
             $database->beginTransaction();
             $userStatement = $database->prepare(
-                'INSERT INTO users (email, password_hash, role)
-                 VALUES (:email, :password_hash, "donor")'
+                'INSERT INTO users (username, email, password_hash, role)
+                 VALUES (:username, :email, :password_hash, "donor")'
             );
             $userStatement->execute([
+                'username' => $values['username'],
                 'email' => $values['email'],
                 'password_hash' => password_hash($password, PASSWORD_DEFAULT),
             ]);
@@ -125,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if ($exception->getCode() === '23000') {
-                $errors[] = 'An account with that email address already exists.';
+                $errors[] = 'An account with that username or email address already exists.';
             } else {
                 throw $exception;
             }
@@ -155,6 +160,7 @@ renderHeader('Create donor account');
                 <label>Last name<input name="last_name" autocomplete="family-name" required value="<?= e($values['last_name']) ?>"></label>
                 <label>Date of birth<input name="date_of_birth" type="date" required value="<?= e($values['date_of_birth']) ?>"></label>
                 <label>Social Security number<input name="ssn" inputmode="numeric" autocomplete="off" required pattern="[0-9 -]{9,11}" aria-describedby="ssn-help"><small id="ssn-help">Digits and hyphens accepted; never shown after saving.</small></label>
+                <label>Username<input name="username" autocomplete="username" required pattern="[A-Za-z0-9_.-]{3,32}" value="<?= e($values['username']) ?>"></label>
                 <label>Email<input name="email" type="email" autocomplete="email" required value="<?= e($values['email']) ?>"></label>
                 <label>Phone<input name="phone" type="tel" autocomplete="tel" required value="<?= e($values['phone']) ?>"></label>
                 <label class="field-wide">Street address<input name="address_line" autocomplete="street-address" required value="<?= e($values['address_line']) ?>"></label>

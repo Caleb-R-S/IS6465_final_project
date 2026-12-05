@@ -64,10 +64,11 @@ function currentUser(): ?array
     }
 
     $statement = db()->prepare(
-        'SELECT users.id, users.email, users.role, donors.id AS donor_id,
+        'SELECT users.id, users.username, users.email, users.role, donors.id AS donor_id,
                 COALESCE(
                     NULLIF(TRIM(donors.first_name || " " || donors.last_name), ""),
                     NULLIF(TRIM(medical_personnel.first_name || " " || medical_personnel.last_name), ""),
+                    users.username,
                     users.email
                 ) AS display_name
          FROM users

@@ -43,6 +43,7 @@ final class Database
         $database->exec(
             'CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT NOT NULL COLLATE NOCASE UNIQUE,
                 email TEXT NOT NULL COLLATE NOCASE UNIQUE,
                 password_hash TEXT NOT NULL,
                 role TEXT NOT NULL CHECK (role IN ("donor", "personnel", "admin")),
@@ -126,6 +127,15 @@ final class Database
                 paid_at TEXT NOT NULL
             )'
         );
+        $userColumns = array_column(
+            $database->query('PRAGMA table_info(users)')->fetchAll(),
+            'name'
+        );
+        if (!in_array('username', $userColumns, true)) {
+            $database->exec('ALTER TABLE users ADD COLUMN username TEXT');
+            $database->exec('UPDATE users SET username = email WHERE username IS NULL OR username = ""');
+        }
+        $database->exec('CREATE UNIQUE INDEX IF NOT EXISTS users_username_idx ON users(username COLLATE NOCASE)');
         $database->exec('CREATE INDEX IF NOT EXISTS donors_user_idx ON donors(user_id)');
         $database->exec('CREATE INDEX IF NOT EXISTS appointments_donor_idx ON appointments(donor_id, starts_at)');
         $database->exec('CREATE INDEX IF NOT EXISTS donations_date_idx ON donations(donated_at)');
@@ -150,6 +160,24 @@ final class Database
                 'postal_code' => $center[4],
                 'phone' => $center[5],
             ]);
+        }
+
+        if ((int) $database->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0) {
+            $insertUser = $database->prepare(
+                'INSERT INTO users (username, email, password_hash, role)
+                 VALUES (:username, :email, :password_hash, :role)'
+            );
+            foreach ([
+                ['bsmith', 'bsmith@test.utah.edu', 'mysecret', 'admin'],
+                ['pjones', 'pjones@test.utah.edu', 'acrobat', 'donor'],
+            ] as [$username, $email, $password, $role]) {
+                $insertUser->execute([
+                    'username' => $username,
+                    'email' => $email,
+                    'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+                    'role' => $role,
+                ]);
+            }
         }
     }
 }

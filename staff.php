@@ -70,7 +70,7 @@ $definitions = [
         'table' => 'compensations',
         'fields' => [
             ['donation_id', 'Donation', 'donations_without_compensation', true],
-            ['amount_cents', 'Amount (cents)', 'integer', true],
+            ['amount_cents', 'Amount ($)', 'currency', true],
             ['paid_at', 'Payment date and time', 'datetime-local', true],
         ],
     ],
@@ -224,6 +224,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $data[$name] = $rawValue;
                 continue;
             }
+            if ($type === 'currency') {
+                if (preg_match('/^\d+(?:\.\d{1,2})?$/D', $rawValue) !== 1) {
+                    $errors[] = $label . ' must be a valid dollar amount with up to two decimal places (e.g., 45.00).';
+                    continue;
+                }
+                $data[$name] = (int) round((float) $rawValue * 100);
+                continue;
+            }
             if ($type === 'number' || $type === 'integer') {
                 if (
                     !is_numeric($rawValue)
@@ -352,6 +360,9 @@ function staffFieldValue(array $record, array $field): string
     if (!isset($record[$name]) || $record[$name] === null) {
         return '';
     }
+    if ($type === 'currency') {
+        return number_format(((int) $record[$name]) / 100, 2, '.', '');
+    }
     if ($type === 'datetime-local') {
         return str_replace(' ', 'T', substr((string) $record[$name], 0, 16));
     }
@@ -434,8 +445,9 @@ renderHeader('Staff workspace');
                     <?php else: ?>
                         <input
                             name="<?= e($name) ?>"
-                            type="<?= e($type === 'ssn' ? 'text' : $type) ?>"
+                            type="<?= e($type === 'ssn' ? 'text' : ($type === 'currency' ? 'number' : $type)) ?>"
                             <?= $required ? 'required' : '' ?>
+                            <?= $type === 'currency' ? 'step="0.01" min="0" inputmode="decimal" placeholder="0.00"' : '' ?>
                             <?= $type === 'number' ? 'step="0.1" min="0"' : '' ?>
                             <?= $type === 'integer' ? 'step="1" min="0"' : '' ?>
                             <?= $type === 'password' ? 'minlength="7" autocomplete="new-password"' : '' ?>
@@ -466,7 +478,7 @@ renderHeader('Staff workspace');
             } elseif ($entity === 'appointments') {
                 $summary = 'Appointment #' . $record['id'] . ' · ' . $record['starts_at'] . ' · ' . $record['status'];
             } elseif ($entity === 'compensations') {
-                $summary = 'Compensation #' . $record['id'] . ' · ' . number_format((int) $record['amount_cents'] / 100, 2);
+                $summary = 'Compensation #' . $record['id'] . ' · $' . number_format((int) $record['amount_cents'] / 100, 2);
             } else {
                 $summary = $record['username'] . ' (' . $record['email'] . ') · ' . ucfirst($record['role']);
             }
@@ -509,6 +521,26 @@ renderHeader('Staff workspace');
                                 )
                             ) {
                                 $choices = staffOptions($type);
+                                if ($type === 'donations_without_compensation' && isset($record['donation_id'])) {
+                                    $currentDonationId = (int) $record['donation_id'];
+                                    $hasCurrent = false;
+                                    foreach ($choices as $c) {
+                                        if ((int) $c['id'] === $currentDonationId) {
+                                            $hasCurrent = true;
+                                            break;
+                                        }
+                                    }
+                                    if (!$hasCurrent) {
+                                        $currentDonationStmt = db()->prepare(
+                                            'SELECT id, "Donation #" || id || " · " || donated_at AS label FROM donations WHERE id = :id'
+                                        );
+                                        $currentDonationStmt->execute(['id' => $currentDonationId]);
+                                        $currentDonationChoice = $currentDonationStmt->fetch();
+                                        if ($currentDonationChoice !== false) {
+                                            array_unshift($choices, $currentDonationChoice);
+                                        }
+                                    }
+                                }
                             } else {
                                 $choices = [];
                             }
@@ -527,8 +559,9 @@ renderHeader('Staff workspace');
                                 <?php else: ?>
                                     <input
                                         name="<?= e($name) ?>"
-                                        type="<?= e($type === 'ssn' ? 'text' : $type) ?>"
+                                        type="<?= e($type === 'ssn' ? 'text' : ($type === 'currency' ? 'number' : $type)) ?>"
                                         <?= $required && !in_array($type, ['ssn', 'password'], true) ? 'required' : '' ?>
+                                        <?= $type === 'currency' ? 'step="0.01" min="0" inputmode="decimal" placeholder="0.00"' : '' ?>
                                         <?= $type === 'number' ? 'step="0.1" min="0"' : '' ?>
                                         <?= $type === 'integer' ? 'step="1" min="0"' : '' ?>
                                         <?= $type === 'password' ? 'minlength="7" autocomplete="new-password"' : '' ?>
